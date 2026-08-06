@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>副業タイプ診断 | あなたにぴったりの副業を見つけよう</title>
+<style>
+  :root{
+    --pink: #ff8fab;
+    --pink-light: #ffd6e8;
+    --lavender: #c9b6ff;
+    --mint: #b6f0d8;
+    --yellow: #ffe28a;
+    --text-main: #4a3f4d;
+    --text-sub: #8a7d8e;
+    --card-bg: #ffffff;
+    --bg-grad: linear-gradient(160deg, #fff0f6 0%, #f3ecff 50%, #e8f7ff 100%);
+    --shadow: 0 10px 30px rgba(180, 140, 180, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body{
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif;
+    background: var(--bg-grad);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px 60px;
+    line-height: 1.7;
+  }
+
+  .app{
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .decor{
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-sub);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .card{
+    background: var(--card-bg);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn .45s ease;
+  }
+
+  .card::before{
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, var(--pink-light), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity: 0; transform: translateY(12px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Start screen ---------- */
+  .start-emoji{
+    font-size: 56px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  h1{
+    font-size: 24px;
+    text-align: center;
+    margin: 0 0 12px;
+    color: var(--text-main);
+    font-weight: 800;
+  }
+
+  .subtitle{
+    text-align: center;
+    color: var(--text-sub);
+    font-size: 14.5px;
+    margin-bottom: 24px;
+  }
+
+  .feature-list{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-list li{
+    background: #fbf7ff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+  }
+
+  .feature-list li .emoji{ font-size: 18px; }
+
+  .btn{
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    font-family: inherit;
+  }
+
+  .btn:active{ transform: scale(0.97); }
+
+  .btn-primary{
+    background: linear-gradient(135deg, var(--pink), #ffb4cf);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255, 143, 171, 0.45);
+  }
+
+  .btn-secondary{
+    background: #f2ecff;
+    color: var(--text-main);
+    margin-top: 12px;
+  }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--text-sub);
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* ---------- Progress ---------- */
+  .progress-wrap{
+    margin-bottom: 22px;
+  }
+
+  .progress-label{
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .progress-bar{
+    width: 100%;
+    height: 8px;
+    background: #f1e9fb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill{
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender));
+    transition: width .35s ease;
+  }
+
+  /* ---------- Question ---------- */
+  .question-text{
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0 22px;
+    color: var(--text-main);
+  }
+
+  .options{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn{
+    text-align: left;
+    background: #faf8fd;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 15px 16px;
+    font-size: 14.5px;
+    color: var(--text-main);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn:hover{
+    border-color: var(--pink);
+    background: #fff5f9;
+  }
+
+  .option-btn:active{
+    transform: scale(0.98);
+  }
+
+  .option-btn .opt-mark{
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    color: #b85c7c;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .back-row{
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  /* ---------- Result ---------- */
+  .result-emoji{
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .result-kicker{
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-sub);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .result-title{
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    background: linear-gradient(135deg, #ff7fa5, #b18cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.4;
+  }
+
+  .result-desc{
+    background: #fbf7ff;
+    border-radius: 18px;
+    padding: 18px;
+    font-size: 14.5px;
+    color: var(--text-main);
+    margin-bottom: 18px;
+  }
+
+  .step-box{
+    background: linear-gradient(135deg, #fff8e6, #fff);
+    border: 1.5px solid #ffe9ae;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+
+  .step-box h3{
+    font-size: 14.5px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #a8791f;
+  }
+
+  .step-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-list li{
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+
+  .step-list .step-num{
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: #6b5310;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .type-bars{
+    margin-bottom: 22px;
+  }
+
+  .type-bars h3{
+    font-size: 13px;
+    color: var(--text-sub);
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+
+  .type-row{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .type-row .label{ width: 92px; flex-shrink: 0; }
+
+  .type-row .track{
+    flex: 1;
+    height: 7px;
+    background: #f1e9fb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .type-row .fill{
+    height: 100%;
+    background: linear-gradient(90deg, var(--lavender), var(--pink));
+    border-radius: 999px;
+  }
+
+  .share-btn{
+    background: #eafaf1;
+    color: #2f8a5c;
+  }
+
+  footer{
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-top: 18px;
+  }
+
+  .hidden{ display: none !important; }
+
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    background: #4a3f4d;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .toast.show{ opacity: 0.95; }
+
+  @media (min-width: 500px){
+    .card{ padding: 40px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="decor">✨ SIDE HUSTLE DIAGNOSIS ✨</div>
+
+  <!-- ================= START SCREEN ================= -->
+  <div class="card" id="screen-start">
+    <div class="start-emoji">🌷💼</div>
+    <h1>副業タイプ診断</h1>
+    <p class="subtitle">簡単な質問に答えるだけで、<br>あなたにぴったりの副業タイプが分かります</p>
+
+    <ul class="feature-list">
+      <li><span class="emoji">📝</span>質問はたったの6問</li>
+      <li><span class="emoji">⏱️</span>所要時間は約1分</li>
+      <li><span class="emoji">🎁</span>おすすめの「最初の一歩」も分かる</li>
+    </ul>
+
+    <button class="btn btn-primary" onclick="startQuiz()">診断をはじめる</button>
+  </div>
+
+  <!-- ================= QUESTION SCREEN ================= -->
+  <div class="card hidden" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progress-text">質問 1 / 6</span>
+        <span id="progress-percent">17%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="question-text" id="question-text"></div>
+    <div class="options" id="options-wrap"></div>
+
+    <div class="back-row">
+      <button class="btn btn-ghost" id="back-btn" onclick="goBack()">← 前の質問にもどる</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULT SCREEN ================= -->
+  <div class="card hidden" id="screen-result">
+    <div class="result-emoji" id="result-emoji"></div>
+    <div class="result-kicker">あなたにぴったりの副業タイプは…</div>
+    <h2 class="result-title" id="result-title"></h2>
+
+    <div class="result-desc" id="result-desc"></div>
+
+    <div class="step-box">
+      <h3>🌱 おすすめの最初の一歩</h3>
+      <ul class="step-list" id="step-list"></ul>
+    </div>
+
+    <div class="type-bars">
+      <h3>診断スコア内訳</h3>
+      <div id="type-bars-wrap"></div>
+    </div>
+
+    <button class="btn btn-primary share-btn" onclick="shareResult()">📋 結果をコピーしてシェア</button>
+    <button class="btn btn-secondary" onclick="restartQuiz()">🔄 もう一度診断する</button>
+
+    <footer>※ この診断はエンタメ目的です。副業の選択は無理のない範囲で行いましょう。</footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================================================================
+   データ定義
+================================================================== */
+
+const TYPES = {
+  writing: {
+    emoji: "✍️",
+    title: "コツコツ発信タイプ\n【ライター・ブロガー】",
+    desc: "文章で考えを伝えるのが得意で、じっくり物事を整理するのが好きなあなたは、ライティングやブログ、note発信などの副業に向いています。地道な積み重ねがそのまま成果につながるタイプです。",
+    steps: [
+      "クラウドソーシングサイトで、簡単な記事作成の案件を1つ探して応募してみる",
+      "興味のあるテーマでnoteやブログの記事を1本書いてみる",
+      "自分の得意分野・好きなことを3つ書き出してネタ帳を作る"
+    ]
+  },
+  creative: {
+    emoji: "🎨",
+    title: "手を動かすクリエイタータイプ\n【ハンドメイド・デザイン】",
+    desc: "何かを作り出すことが好きで、こだわりやセンスを活かしたいあなたは、ハンドメイド作品やイラスト、デザインなど創作系の副業にぴったり。楽しみながら形にできるタイプです。",
+    steps: [
+      "minneやCreemaなどのハンドメイドサイトに作品を1つ出品してみる",
+      "SNSに作品の写真を投稿して、反応を見てみる",
+      "ココナラでイラスト・デザインの受注に挑戦してみる"
+    ]
+  },
+  skill: {
+    emoji: "🧑‍🏫",
+    title: "得意を教えるタイプ\n【スキルシェア・コンサル】",
+    desc: "人に教えたり、相談に乗ったりするのが得意なあなたは、家庭教師・コーチング・コンサルなどスキルシェア系の副業が向いています。専門性や経験を活かして高単価も狙えるタイプです。",
+    steps: [
+      "ストアカやココナラで、教えられることを1つ講座として出品してみる",
+      "友人・知人に無料で相談に乗ってみて、手応えを確かめる",
+      "自分の経験やスキルを言葉にして「強み」をリストアップする"
+    ]
+  },
+  resell: {
+    emoji: "🛍️",
+    title: "コツコツ物販タイプ\n【せどり・ネットショップ】",
+    desc: "お得な情報やトレンドに敏感で、売り買いが好きなあなたは、せどりやネットショップ運営に向いています。仕入れと販売の工夫次第で、収入アップも狙える伸びしろタイプです。",
+    steps: [
+      "メルカリなどで、家にある使っていないものを1つ出品してみる",
+      "興味のあるジャンルの商品の相場をリサーチしてみる",
+      "少額から仕入れて販売する練習を1回してみる"
+    ]
+  },
+  sns: {
+    emoji: "📱",
+    title: "発信力を活かすタイプ\n【SNS・動画クリエイター】",
+    desc: "発信して反応をもらうのが好きなあなたは、SNSや動画コンテンツ制作の副業に向いています。自分の個性や視点を活かして、多くの人に届けられるタイプです。",
+    steps: [
+      "興味のあるテーマでSNSアカウントを1つ作ってみる",
+      "週1回の投稿を1ヶ月続けてみる",
+      "反応の良かった投稿を振り返り、傾向を分析してみる"
+    ]
+  },
+  data: {
+    emoji: "🧩",
+    title: "すきま時間タイプ\n【データ入力・軽作業】",
+    desc: "すきま時間でコツコツ取り組むのが得意なあなたは、データ入力やアンケート回答、軽作業系の副業に向いています。無理なく始めやすく、続けやすいタイプです。",
+    steps: [
+      "クラウドワークスなどでデータ入力の案件を探してみる",
+      "ポイ活アプリやアンケートサイトに登録してみる",
+      "1日15分だけ「副業タイム」を作って試してみる"
+    ]
+  }
+};
+
+const QUESTIONS = [
+  {
+    text: "Q1. あなたが一番得意なことは？",
+    options: [
+      { text: "文章を書いたり、考えを整理すること", scores: { writing: 2 } },
+      { text: "絵を描いたり、物を作ったりすること", scores: { creative: 2 } },
+      { text: "人に教えたり、相談に乗ったりすること", scores: { skill: 2 } },
+      { text: "コツコツ同じ作業を続けること", scores: { data: 2 } }
+    ]
+  },
+  {
+    text: "Q2. 副業に使えそうな時間は？",
+    options: [
+      { text: "すきま時間（10〜30分)くらい", scores: { data: 2, resell: 1 } },
+      { text: "1日1〜2時間くらい", scores: { writing: 1, sns: 1 } },
+      { text: "週末にまとまった時間が取れる", scores: { creative: 2, skill: 1 } },
+      { text: "不定期でも自分のペースでOK", scores: { skill: 1, sns: 1 } }
+    ]
+  },
+  {
+    text: "Q3. 人と関わることについてどう思う？",
+    options: [
+      { text: "顔を出さずに黙々とやりたい", scores: { writing: 1, data: 2 } },
+      { text: "誰かの役に立てるのが嬉しい", scores: { skill: 2 } },
+      { text: "発信して反応をもらうのが好き", scores: { sns: 2 } },
+      { text: "特にこだわりはない", scores: { resell: 1, writing: 1 } }
+    ]
+  },
+  {
+    text: "Q4. 理想の収入イメージは？",
+    options: [
+      { text: "少額でもいいから安定してコツコツ", scores: { data: 2, writing: 1 } },
+      { text: "得意を活かして単価高めに稼ぎたい", scores: { skill: 2 } },
+      { text: "売れれば大きく伸ばしていきたい", scores: { resell: 2, sns: 1 } },
+      { text: "楽しみながら少しずつでいい", scores: { creative: 2 } }
+    ]
+  },
+  {
+    text: "Q5. 興味のある分野は？",
+    options: [
+      { text: "文章・情報発信・SNS", scores: { writing: 1, sns: 2 } },
+      { text: "ハンドメイド・デザイン・写真", scores: { creative: 2 } },
+      { text: "資格・特技・語学などのスキル", scores: { skill: 2 } },
+      { text: "買い物・トレンド・お得情報", scores: { resell: 2 } }
+    ]
+  },
+  {
+    text: "Q6. どんな場所・スタイルで作業したい？",
+    options: [
+      { text: "家でひとり、黙々と作業したい", scores: { writing: 1, data: 1, creative: 1 } },
+      { text: "スマホ一つで、どこでも手軽に", scores: { sns: 2, data: 1 } },
+      { text: "対面や通話でのやりとりもOK", scores: { skill: 2 } },
+      { text: "外に出て仕入れや撮影もしたい", scores: { resell: 2 } }
+    ]
+  }
+];
+
+/* ==================================================================
+   状態管理
+================================================================== */
+
+let currentQuestion = 0;
+let answerHistory = []; // { scores } for each answered question, for back navigation
+let scores = { writing: 0, creative: 0, skill: 0, resell: 0, sns: 0, data: 0 };
+
+const screenStart = document.getElementById('screen-start');
+const screenQuestion = document.getElementById('screen-question');
+const screenResult = document.getElementById('screen-result');
+
+function startQuiz(){
+  currentQuestion = 0;
+  answerHistory = [];
+  scores = { writing: 0, creative: 0, skill: 0, resell: 0, sns: 0, data: 0 };
+  screenStart.classList.add('hidden');
+  screenResult.classList.add('hidden');
+  screenQuestion.classList.remove('hidden');
+  renderQuestion();
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQuestion];
+  const total = QUESTIONS.length;
+
+  document.getElementById('progress-text').textContent = `質問 ${currentQuestion + 1} / ${total}`;
+  const percent = Math.round(((currentQuestion) / total) * 100);
+  document.getElementById('progress-percent').textContent = percent + '%';
+  document.getElementById('progress-fill').style.width = percent + '%';
+
+  document.getElementById('question-text').textContent = q.text;
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  const marks = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-mark">${marks[idx]}</span><span>${opt.text}</span>`;
+    btn.onclick = () => selectOption(opt);
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('back-btn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+
+  screenQuestion.classList.remove('hidden');
+  screenQuestion.style.animation = 'none';
+  void screenQuestion.offsetWidth;
+  screenQuestion.style.animation = 'fadeIn .35s ease';
+}
+
+function selectOption(opt){
+  // apply scores
+  Object.keys(opt.scores).forEach(key => {
+    scores[key] += opt.scores[key];
+  });
+  answerHistory.push(opt.scores);
+
+  currentQuestion++;
+
+  if (currentQuestion >= QUESTIONS.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function goBack(){
+  if (currentQuestion === 0) return;
+  currentQuestion--;
+  const lastScores = answerHistory.pop();
+  if (lastScores){
+    Object.keys(lastScores).forEach(key => {
+      scores[key] -= lastScores[key];
+    });
+  }
+  renderQuestion();
+}
+
+function showResult(){
+  // find type with highest score
+  let bestType = null;
+  let bestScore = -Infinity;
+  Object.keys(scores).forEach(key => {
+    if (scores[key] > bestScore){
+      bestScore = scores[key];
+      bestType = key;
+    }
+  });
+
+  const data = TYPES[bestType];
+
+  document.getElementById('result-emoji').textContent = data.emoji;
+  document.getElementById('result-title').innerHTML = data.title.replace('\n', '<br>');
+  document.getElementById('result-desc').textContent = data.desc;
+
+  const stepList = document.getElementById('step-list');
+  stepList.innerHTML = '';
+  data.steps.forEach((step, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="step-num">${i + 1}</span><span>${step}</span>`;
+    stepList.appendChild(li);
+  });
+
+  // score bars
+  const maxPossible = Math.max(...Object.values(scores), 1);
+  const barsWrap = document.getElementById('type-bars-wrap');
+  barsWrap.innerHTML = '';
+  const order = ['writing', 'creative', 'skill', 'resell', 'sns', 'data'];
+  const labels = {
+    writing: '発信・執筆',
+    creative: '創作・制作',
+    skill: 'スキル共有',
+    resell: '物販・せどり',
+    sns: 'SNS発信',
+    data: 'すきま作業'
+  };
+  order.forEach(key => {
+    const val = scores[key];
+    const pct = Math.max(6, Math.round((val / maxPossible) * 100));
+    const row = document.createElement('div');
+    row.className = 'type-row';
+    row.innerHTML = `<span class="label">${labels[key]}</span><span class="track"><span class="fill" style="width:${pct}%"></span></span>`;
+    barsWrap.appendChild(row);
+  });
+
+  window._currentResult = data;
+
+  screenQuestion.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+}
+
+function shareResult(){
+  const data = window._currentResult;
+  if (!data) return;
+  const plainTitle = data.title.replace('\n', ' ');
+  const text = `【副業タイプ診断】\n私の副業タイプは「${plainTitle}」でした！\n\n${data.desc}\n\nおすすめの最初の一歩：\n${data.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  showToast();
+}
+
+function showToast(){
+  const toast = document.getElementById('toast');
+  toast.textContent = '結果をコピーしました ✨';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+</script>
+
+</body>
+</html>
